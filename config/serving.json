@@ -35,5 +35,6 @@
   "model_name": "qwen4-35b-a3b-q4-k-m-strata",
   "host": "127.0.0.1",
   "port": 8080,
-  "reasoning_effort": "none"
+  "reasoning_effort": "none",
+  "_bind": "listen on loopback only; put authentication in front before exposing it"
 }

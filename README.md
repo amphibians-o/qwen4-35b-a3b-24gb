@@ -24,9 +24,12 @@ The model file is 12 GB larger than the card's VRAM, so the interesting part is 
 `bench/bench-openai-tps.ps1` — one warmup of 64 tokens (excluded), then three 256-token generations from three unrelated Japanese prompts, through the OpenAI-compatible endpoint. Decode speed comes from the response's own `timings.predicted_n / timings.predicted_ms`, so it measures the generation window and not the wall clock.
 
 ```powershell
-$env:OPENAI_API_KEY = '...'
-./bench/bench-openai-tps.ps1 -BaseUrl http://127.0.0.1:8080/v1/chat/completions -Model qwen4-35b-a3b
+$env:OPENAI_API_KEY = '...'     # サーバーにキーが無ければ不要
+$BASE_URL = '<自分のサーバーの base URL>'
+./bench/bench-openai-tps.ps1 -BaseUrl "$BASE_URL/v1/chat/completions" -Model qwen4-35b-a3b
 ```
+
+`-BaseUrl` は環境ごとに違うので外から渡す。手元のサーバーはループバックにだけ bind し、認証を足さない限り外に出さない前提で使う。
 
 Three runs on the same day, same protocol (`results/2026-12-08-quadro-rtx-6000.json`):
 

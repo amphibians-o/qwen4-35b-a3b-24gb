@@ -5,7 +5,11 @@
 # covers the generation window only.
 #
 #   $env:OPENAI_API_KEY = '...'                      # omit if the server has no key
-#   ./bench-openai-tps.ps1 -BaseUrl http://127.0.0.1:8080/v1/chat/completions -Model qwen4-35b-a3b
+#   $BASE_URL = "<your server's OpenAI-compatible base URL>"
+#   ./bench-openai-tps.ps1 -BaseUrl "$BASE_URL/v1/chat/completions" -Model <model name>
+#
+# Any OpenAI-compatible server works. Keep it bound to loopback unless you have
+# put authentication in front of it.
 #
 # PowerShell 5.1 sends a string body as latin-1, which mangles non-ASCII prompts,
 # so the body is posted as UTF-8 bytes.
