@@ -61,12 +61,6 @@
     ],
     "median": 109.11
   },
-  "previous_model_same_box": {
-    "model": "GLM-5.3-Flash 2.05bpw @ 262144",
-    "engine": "Maya v1.1.82",
-    "decode_tok_s": 11.4,
-    "source": "acceptance run 2026-11-27, mean of 4 generations"
-  },
   "runs": [
     {
       "date": "2026-12-08",

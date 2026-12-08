@@ -2,6 +2,8 @@
 
 36 GB of weights, one 24 GB card, 262,144-token context. This repo is the exact serving configuration, the benchmark that produced the numbers, and the raw results.
 
+![capability card](assets/card.png)
+
 ## 数字
 
 | | |
@@ -52,15 +54,6 @@ Three runs on the same day, same protocol (`results/2026-12-08-quadro-rtx-6000.j
 | `--spec 2` | 投機デコード 2 | 
 | `--mtp mtp-rt` | MTP ドラフタ |
 | `--max-context 262144` | 262K のコンテキスト |
-
-## 同じ機材での前のモデル
-
-| model | engine | decode |
-| --- | --- | ---: |
-| GLM-5.3-Flash 2.05bpw @ 262,144 | Maya v1.1.82 | 11.4 tok/s |
-| Qwen4-35B-A3B UD-Q4_K_M @ 262,144 | Strata 0.2.27 `--spec 2` | 109.3 tok/s |
-
-モデルも量子化もエンジンも違うので、これは性能順位ではなく「同じ 24 GB の箱が何を出せるようになったか」の記録。GLM の値は 2026-11-27 の受け入れ試験（生成 4 本の平均）。
 
 ## 再現について
 
