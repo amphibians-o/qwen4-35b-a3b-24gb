@@ -55,6 +55,25 @@ Three runs on the same day, same protocol (`results/2026-12-08-quadro-rtx-6000.j
 | `--mtp mtp-rt` | MTP ドラフタ |
 | `--max-context 262144` | 262K のコンテキスト |
 
+## Credits
+
+この設定は一人で作ったものではない。下の積み木の上に、この機材向けの調整と計測だけを足している。
+
+| 何を | 誰が |
+| --- | --- |
+| ベースモデル Qwen4-35B-A3B | Qwen team（Apache 2.0） |
+| `UD-Q4_K_M` の GGUF（このリポジトリが読む実ファイル。sha256 一致を確認） | [unsloth](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) |
+| Strata 本体とサービングのフラグ設計 | [Niko1221 and the Strata contributors](https://github.com/Niko1221/Strata)（MIT） |
+| Maya（Qwen4 対応・MTP ドラフタ・engram テーブル・拒否方向ベクトル） | [mw00 / project-maya](https://github.com/mw00/project-maya)（MIT） |
+| Maya 用の Qwen4 付属ファイル（MTP / engram / refusal-direction） | [peasantsmith](https://huggingface.co/peasantsmith/Qwen4-35B-A3B-Maya-GGUF) |
+| GGUF 形式とカーネルの系譜 | [ggml-org / llama.cpp](https://github.com/ggml-org/llama.cpp) |
+
+**無検閲化（refusal-direction）について**: Qwen4 の無検閲版の系譜は peasantsmith の Maya-GGUF リポジトリと Maya の ablation 実装によるもの。このリポジトリの設定には、そのベクトルを当てる指定を**入れていない**（`config/serving.json` に該当フラグなし）。使う場合は出所とライセンスを確認したうえで。
+
+**このリポジトリ側でやったこと**: この 24 GB 機向けの `trunk.gguf` / `strata-pack` / `expert-profile.bin` の生成、`--kv-resident` と `--vram-reserve-mib` の詰め、計測プロトコル（warmup 除外・3×256・fixed sampling）、ベンチスクリプト、実測データ。
+
+**計測とリポジトリ作成**: Hermes Agent 上の **DeepSeek-V4.1-Flash-1017** が、設定の切り分け・ベンチ実行・この README とデータの作成までを担当した。数字はこの 1 台の実測で、モデルやカードが変われば同じ値にはならない。
+
 ## 再現について
 
 - エンジン: Strata 0.2.27（`build-ws-sm75`、CUDA 13.3 でビルド）
