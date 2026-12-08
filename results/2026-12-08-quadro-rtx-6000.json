@@ -1,0 +1,106 @@
+{
+  "measured_at": "2026-12-08",
+  "protocol": {
+    "endpoint": "/v1/chat/completions",
+    "warmup_tokens": 64,
+    "samples": 3,
+    "max_tokens": 256,
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "reasoning_effort": "none",
+    "timing_source": "response timings.predicted_n / timings.predicted_ms"
+  },
+  "hardware": {
+    "gpu": "Quadro RTX 6000 24 GB x1",
+    "cpu": "Intel Xeon Gold 5222 @ 3.80GHz (8 threads)",
+    "ram_gb": 127,
+    "cuda": "13.3"
+  },
+  "model": {
+    "name": "Qwen4-35B-A3B",
+    "quant": "UD-Q4_K_M",
+    "source": "unsloth/Qwen4-35B-A3B-GGUF",
+    "weights_gb": 36.0,
+    "context": 262144,
+    "kv": "int8"
+  },
+  "engine": {
+    "name": "Strata",
+    "version": "0.2.27",
+    "speculative": 2
+  },
+  "samples": [
+    {
+      "tag": "sample1",
+      "generated": 256,
+      "decode_ms": 2342.1,
+      "tok_s": 109.3
+    },
+    {
+      "tag": "sample2",
+      "generated": 256,
+      "decode_ms": 1901.0,
+      "tok_s": 134.67
+    },
+    {
+      "tag": "sample3",
+      "generated": 256,
+      "decode_ms": 2544.7,
+      "tok_s": 100.6
+    }
+  ],
+  "median_tok_s": 109.3,
+  "mean_tok_s": 114.86,
+  "pooled_tok_s": 113.14,
+  "recheck_after_restart": {
+    "samples": [
+      109.11,
+      127.15,
+      92.65
+    ],
+    "median": 109.11
+  },
+  "previous_model_same_box": {
+    "model": "GLM-5.3-Flash 2.05bpw @ 262144",
+    "engine": "Maya v1.1.82",
+    "decode_tok_s": 11.4,
+    "source": "acceptance run 2026-11-27, mean of 4 generations"
+  },
+  "runs": [
+    {
+      "date": "2026-12-08",
+      "note": "primary",
+      "samples_tok_s": [
+        109.3,
+        134.67,
+        100.6
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "note": "after service restart",
+      "samples_tok_s": [
+        109.11,
+        127.15,
+        92.65
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "note": "shipped bench script",
+      "samples_tok_s": [
+        145.4,
+        121.13,
+        93.65
+      ]
+    }
+  ],
+  "median_tok_s_all_runs": 109.3,
+  "range_tok_s": [
+    92.65,
+    145.4
+  ],
+  "mean_tok_s_all_runs": 114.85,
+  "samples_total": 9
+}
